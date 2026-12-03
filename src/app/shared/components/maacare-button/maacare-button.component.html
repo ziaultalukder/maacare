@@ -1,0 +1,11 @@
+
+<ion-button
+  [class.maacare-primary]="variant() === 'primary'"
+  [class.maacare-secondary]="variant() === 'secondary'"
+  [class.maacare-outline]="variant() === 'outline'"
+  [expand]="expand()"
+  [disabled]="disabled()"
+  [type]="type()"
+>
+  {{ label() }}
+</ion-button>

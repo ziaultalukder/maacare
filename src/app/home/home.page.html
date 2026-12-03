@@ -1,21 +1,84 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Blank </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="home-content">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="app-screen">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
+    <header class="app-header">
+      <div>
+        <p class="greeting">Hello, Mom 👋</p>
+        <h1>MaaCare</h1>
+      </div>
+      <div class="profile-icon">♡</div>
+    </header>
+
+    <section class="welcome-section">
+      <p>Your pregnancy journey</p>
+      <h2>Every moment is special 💗</h2>
+    </section>
+
+    <app-status-badge text="Pregnancy Active" variant="success"></app-status-badge>
+
+    <app-status-badge text="Upcoming Checkup" variant="warning"></app-status-badge>
+
+    <app-status-badge text="Important" variant="danger"></app-status-badge>
+
+    <app-maacare-card title="Your Pregnancy" subtitle="Your little miracle is growing" variant="soft-pink">
+      <div class="pregnancy-progress">
+        <div>
+          <strong>Week 12</strong>
+          <p>2nd Trimester is coming!</p>
+        </div>
+        <div class="week-circle">12</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+      <p class="progress-caption">12 weeks of your journey</p>
+    </app-maacare-card>
+
+    <app-section-header title="Explore MaaCare" subtitle="Everything you need for a healthy journey"
+      actionText="See All" (actionClick)="onSeeAll()"></app-section-header>
+
+    <div class="feature-grid">
+      <app-maacare-card title="Baby Growth" variant="soft-mint">
+        <p>See weekly development</p>
+      </app-maacare-card>
+
+      <app-maacare-card title="Mother Care">
+        <p>Daily health & wellness</p>
+      </app-maacare-card>
+
+      <app-maacare-card title="Nutrition" variant="soft-pink">
+        <p>Healthy food guidance</p>
+      </app-maacare-card>
+
+      <app-maacare-card title="Appointments" variant="soft-mint">
+        <p>Manage your checkups</p>
+      </app-maacare-card>
+    </div>
+
+    <div class="bottom-space"></div>
+
   </div>
+
 </ion-content>
+
+<ion-footer class="app-footer">
+  <nav class="bottom-nav">
+    <div class="nav-item active">
+      <span>⌂</span>
+      <small>Home</small>
+    </div>
+    <div class="nav-item">
+      <span>♡</span>
+      <small>Baby</small>
+    </div>
+    <div class="nav-item">
+      <span>✿</span>
+      <small>Care</small>
+    </div>
+    <div class="nav-item">
+      <span>☰</span>
+      <small>More</small>
+    </div>
+  </nav>
+</ion-footer>

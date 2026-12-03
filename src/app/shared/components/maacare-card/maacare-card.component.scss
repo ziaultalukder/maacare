@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+
+.maacare-card {
+  margin: 0;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(38, 50, 56, 0.06);
+}
+
+ion-card-content {
+  padding: 18px;
+}
+
+.card-title {
+  margin: 0 0 6px;
+  color: #263238;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.card-subtitle {
+  margin: 0 0 12px;
+  color: #78858b;
+  font-size: 13px;
+}
+
+.card-body {
+  color: #263238;
+  font-size: 14px;
+}
+
+.soft-pink {
+  --background: #fff0f4;
+  background: #fff0f4;
+}
+
+.soft-mint {
+  --background: #edf9f4;
+  background: #edf9f4;
+}

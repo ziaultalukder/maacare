@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 14px;
+}
+
+.section-content {
+  min-width: 0;
+}
+
+.section-content h2 {
+  margin: 0;
+  color: #263238;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.section-content p {
+  margin: 5px 0 0;
+  color: #899398;
+  font-size: 12px;
+}
+
+.action-button {
+  border: none;
+  background: transparent;
+  color: #d77b9b;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}

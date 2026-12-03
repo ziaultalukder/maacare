@@ -1,0 +1,21 @@
+<ion-card
+  class="maacare-card"
+  [class.soft-pink]="variant() === 'soft-pink'"
+  [class.soft-mint]="variant() === 'soft-mint'"
+>
+  <ion-card-content>
+
+    @if (title()) {
+      <h2 class="card-title">{{ title() }}</h2>
+    }
+
+    @if (subtitle()) {
+      <p class="card-subtitle">{{ subtitle() }}</p>
+    }
+
+    <div class="card-body">
+      <ng-content></ng-content>
+    </div>
+
+  </ion-card-content>
+</ion-card>

@@ -1,0 +1,21 @@
+<div class="section-header">
+
+  <div class="section-content">
+    <h2>{{ title() }}</h2>
+
+    @if (subtitle()) {
+      <p>{{ subtitle() }}</p>
+    }
+  </div>
+
+  @if (actionText()) {
+    <button
+      type="button"
+      class="action-button"
+      (click)="onActionClick()"
+    >
+      {{ actionText() }}
+    </button>
+  }
+
+</div>

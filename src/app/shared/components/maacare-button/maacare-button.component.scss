@@ -1,0 +1,39 @@
+
+:host {
+  display: block;
+}
+
+ion-button {
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  --border-radius: 14px;
+  --box-shadow: none;
+  margin: 0;
+}
+
+.maacare-primary {
+  --background: #E88BAA;
+  --background-hover: #D77B9B;
+  --background-activated: #CC7A96;
+  --color: #FFFFFF;
+}
+
+.maacare-secondary {
+  --background: #A8DCC8;
+  --background-hover: #94C2B0;
+  --background-activated: #83B6A3;
+  --color: #263238;
+}
+
+.maacare-outline {
+  --background: transparent;
+  --background-hover: #FFF0F4;
+  --background-activated: #F5E3E9;
+  --color: #D77B9B;
+  --border-style: solid;
+  --border-width: 1.5px;
+  --border-color: #E88BAA;
+}

@@ -1,37 +1,145 @@
+
 /*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
+ * MaaCare Global Design System
  */
 
-/* Core CSS required for Ionic components to work properly */
+/* Ionic Core */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Ionic Utilities */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Global Reset */
+* {
+  box-sizing: border-box;
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', 'Noto Sans Bengali', sans-serif;
+}
+
+body {
+  background: var(--ion-background-color);
+  color: var(--ion-text-color);
+  font-size: 14px;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: #263238;
+  font-weight: 600;
+  margin-top: 0;
+}
+
+p {
+  color: #68777D;
+  line-height: 1.65;
+}
+
+/* Page Layout */
+.maacare-page {
+  --background: #FFF9FA;
+}
+
+.page-container {
+  padding: 20px 16px;
+}
+
+/* Cards */
+.maacare-card {
+  background: #ffffff;
+  border-radius: var(--maacare-radius-md);
+  padding: 18px;
+  box-shadow: var(--maacare-card-shadow);
+  border: 1px solid var(--maacare-border-color);
+}
+
+/* Buttons */
+.maacare-button {
+  --background: #E88BAA;
+  --background-hover: #D77B9B;
+  --background-activated: #CC7A96;
+  --color: #ffffff;
+  --border-radius: 14px;
+  font-weight: 600;
+  min-height: 48px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Soft Backgrounds */
+.soft-pink {
+  background: var(--maacare-soft-pink);
+}
+
+.soft-mint {
+  background: var(--maacare-soft-mint);
+}
+
+/* Text Helpers */
+.text-primary {
+  color: #E88BAA;
+}
+
+.text-muted {
+  color: var(--maacare-muted-color);
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Rounded Elements */
+.rounded-card {
+  border-radius: var(--maacare-radius-lg);
+}
+
+/* Ionic Toolbar */
+ion-toolbar {
+  --background: #FFF9FA;
+  --color: #263238;
+  --border-color: transparent;
+}
+
+/* Ionic Content */
+ion-content {
+  --background: #FFF9FA;
+}
+
+/* Ionic Cards */
+ion-card {
+  margin: 0;
+  border-radius: var(--maacare-radius-md);
+  box-shadow: var(--maacare-card-shadow);
+}
+
+/* Ionic Buttons */
+ion-button {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+/* Form Elements */
+ion-input,
+ion-textarea,
+ion-select {
+  --highlight-color-focused: #E88BAA;
+}
+
+/* Selection */
+::selection {
+  background: #F5C6D5;
+  color: #263238;
+}
