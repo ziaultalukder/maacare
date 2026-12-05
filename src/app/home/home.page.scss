@@ -1,13 +1,16 @@
-
 .home-content {
   --background: #fff9fa;
 }
 
 .app-screen {
+  width: 100%;
   max-width: 480px;
+  min-height: max-content;
   margin: 0 auto;
-  padding: 20px 16px 0;
+  padding: 20px 16px 24px;
+  box-sizing: border-box;
 }
+
 
 .app-header {
   display: flex;
@@ -163,4 +166,44 @@
 .nav-item.active {
   color: #d77b9b;
   font-weight: 700;
+}
+
+.status-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.pregnancy-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #f3dce5;
+}
+
+.pregnancy-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pregnancy-details small {
+  color: #887982;
+  font-size: 11px;
+}
+
+.pregnancy-details strong {
+  color: #263238;
+  font-size: 13px;
+}
+
+
+
+ion-content.home-content {
+  display: block;
+  --overflow: auto;
 }

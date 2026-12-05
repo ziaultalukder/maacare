@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.maacare-tab-bar {
+  --background: #ffffff;
+  --border: 1px solid #f4e9ed;
+  height: 66px;
+  padding-bottom: var(--ion-safe-area-bottom, 0px);
+}
+
+.maacare-tab-bar ion-tab-button {
+  --color: #a99ba1;
+  --color-selected: #d77b9b;
+  font-size: 11px;
+}
+
+.maacare-tab-bar ion-icon {
+  font-size: 22px;
+  margin-bottom: 3px;
+}
+
+.maacare-tab-bar ion-label {
+  font-size: 10px;
+  font-weight: 600;
+}

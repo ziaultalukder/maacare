@@ -1,0 +1,90 @@
+
+<ion-content
+  [fullscreen]="true"
+  [scrollY]="true"
+  class="onboarding-content"
+>
+  <div class="onboarding-screen">
+
+    <div class="hero-section">
+      <div class="hero-icon">♡</div>
+      <h1>Welcome to MaaCare</h1>
+      <p>Your pregnancy journey, made beautiful.</p>
+    </div>
+
+    <div class="form-section">
+      <h2>Let's get to know you</h2>
+      <p class="form-description">
+        Add a few details to personalize your pregnancy journey.
+      </p>
+
+      <form (ngSubmit)="saveProfile()">
+
+        <div class="form-field">
+          <label for="motherName">Your Name</label>
+          <input
+            id="motherName"
+            type="text"
+            name="motherName"
+            [(ngModel)]="motherName"
+            placeholder="Enter your name"
+            maxlength="60"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="lmpDate">
+            Last Menstrual Period (LMP)
+          </label>
+
+          <input
+            id="lmpDate"
+            type="date"
+            name="lmpDate"
+            [(ngModel)]="lmpDate"
+            [max]="today"
+            required
+          />
+
+          <small>
+            Select the first day of your last menstrual period.
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label for="doctorEdd">
+            Doctor-confirmed Due Date (Optional)
+          </label>
+
+          <input
+            id="doctorEdd"
+            type="date"
+            name="doctorEdd"
+            [(ngModel)]="doctorEdd"
+            [min]="lmpDate"
+            [max]="maxDoctorEdd"
+          />
+
+          <small>
+            Enter the due date given by your doctor, if available.
+          </small>
+        </div>
+
+        <ion-button
+          expand="block"
+          type="submit"
+          [disabled]="!motherName.trim() || !lmpDate"
+        >
+          Get Started
+        </ion-button>
+
+      </form>
+    </div>
+
+    <p class="privacy-note">
+      Your information stays on this device.
+    </p>
+
+  </div>
+</ion-content>

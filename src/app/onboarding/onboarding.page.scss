@@ -1,0 +1,123 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.onboarding-content {
+  --background: #fff9fa;
+}
+
+.onboarding-screen {
+  width: 100%;
+  max-width: 480px;
+  min-height: max-content;
+  margin: 0 auto;
+  padding: 30px 22px 40px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.hero-section {
+  text-align: center;
+  margin: 30px 0 42px;
+}
+
+.hero-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  background: #ffe8ef;
+  color: #d77b9b;
+  font-size: 54px;
+}
+
+.hero-section h1 {
+  color: #263238;
+  font-size: 27px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hero-section p,
+.form-description {
+  color: #887982;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.form-section {
+  background: #ffffff;
+  padding: 24px 18px;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(80, 40, 55, 0.06);
+}
+
+.form-section h2 {
+  color: #263238;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.form-description {
+  margin-bottom: 24px;
+}
+
+.form-field {
+  margin-bottom: 22px;
+}
+
+.form-field label {
+  display: block;
+  color: #51434a;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #f0dce4;
+  border-radius: 12px;
+  background: #fffafb;
+  color: #263238;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-field input:focus {
+  border-color: #e88baa;
+}
+
+.form-field small {
+  display: block;
+  color: #998b91;
+  font-size: 11px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+form ion-button {
+  --background: #e88baa;
+  --background-activated: #d77b9b;
+  --border-radius: 14px;
+  --box-shadow: none;
+  min-height: 48px;
+  font-weight: 600;
+}
+
+.privacy-note {
+  margin-top: 25px;
+  padding-bottom: 20px;
+  text-align: center;
+  color: #998b91;
+  font-size: 11px;
+}

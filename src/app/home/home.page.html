@@ -1,4 +1,4 @@
-<ion-content [fullscreen]="true" class="home-content">
+<ion-content class="home-content" [scrollY]="true" [forceOverscroll]="true">
 
   <div class="app-screen">
 
@@ -21,19 +21,51 @@
 
     <app-status-badge text="Important" variant="danger"></app-status-badge>
 
+
+
+
     <app-maacare-card title="Your Pregnancy" subtitle="Your little miracle is growing" variant="soft-pink">
+      @if (pregnancy) {
       <div class="pregnancy-progress">
         <div>
-          <strong>Week 12</strong>
-          <p>2nd Trimester is coming!</p>
+          <strong>
+            Week {{ pregnancy.weeks }}, Day {{ pregnancy.days }}
+          </strong>
+          <p>{{ pregnancy.trimester }}</p>
         </div>
-        <div class="week-circle">12</div>
+
+        <div class="week-circle">
+          {{ pregnancy.weeks }}
+        </div>
       </div>
+
       <div class="progress-track">
-        <div class="progress-fill"></div>
+        <div class="progress-fill" [style.width.%]="pregnancy.progress"></div>
       </div>
-      <p class="progress-caption">12 weeks of your journey</p>
+
+      <p class="progress-caption">
+        {{ pregnancy.progress }}% of 40 weeks
+      </p>
+
+      <div class="pregnancy-details">
+        <div>
+          <small>Estimated Due Date</small>
+          <strong>{{ pregnancy.dueDate }}</strong>
+        </div>
+
+        <div>
+          <small>Days Remaining</small>
+          <strong>{{ pregnancy.daysRemaining }} days</strong>
+        </div>
+      </div>
+      } @else {
+      <p>
+        Pregnancy information could not be calculated.
+        Please check your LMP and doctor-confirmed due date.
+      </p>
+      }
     </app-maacare-card>
+
 
     <app-section-header title="Explore MaaCare" subtitle="Everything you need for a healthy journey"
       actionText="See All" (actionClick)="onSeeAll()"></app-section-header>
@@ -61,24 +93,3 @@
   </div>
 
 </ion-content>
-
-<ion-footer class="app-footer">
-  <nav class="bottom-nav">
-    <div class="nav-item active">
-      <span>⌂</span>
-      <small>Home</small>
-    </div>
-    <div class="nav-item">
-      <span>♡</span>
-      <small>Baby</small>
-    </div>
-    <div class="nav-item">
-      <span>✿</span>
-      <small>Care</small>
-    </div>
-    <div class="nav-item">
-      <span>☰</span>
-      <small>More</small>
-    </div>
-  </nav>
-</ion-footer>

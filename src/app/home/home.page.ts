@@ -11,6 +11,7 @@ import {
 import { MaacareCardComponent } from '../shared/components/maacare-card/maacare-card.component';
 import { SectionHeaderComponent } from '../shared/components/section-header/section-header.component';
 import { StatusBadgeComponent } from '../shared/components/status-badge/status-badge.component';
+import { PregnancyCalculatorService, PregnancyResult } from '../core/services/pregnancy-calculator.service';
 
 @Component({
   selector: 'app-home',
@@ -18,19 +19,45 @@ import { StatusBadgeComponent } from '../shared/components/status-badge/status-b
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   imports: [
-    IonHeader,
-    IonToolbar,
-    IonTitle,
     IonContent,
-    IonFooter,
     MaacareCardComponent,
     SectionHeaderComponent,
     StatusBadgeComponent
-],
+  ],
 })
 export class HomePage {
 
-  onSeeAll(){
+  pregnancy: PregnancyResult | null = null;
+  motherName = '';
+
+  constructor(
+    private pregnancyCalculator: PregnancyCalculatorService
+  ) {
+    this.loadPregnancyData();
+  }
+
+  loadPregnancyData(): void {
+    const savedProfile = localStorage.getItem('maacare_profile');
+
+    if (!savedProfile) {
+      return;
+    }
+
+    try {
+      const profile = JSON.parse(savedProfile);
+
+      this.motherName = profile.motherName ?? '';
+
+      this.pregnancy = this.pregnancyCalculator.calculate(
+        profile.lmpDate,
+        profile.doctorEdd ?? ''
+      );
+    } catch {
+      this.pregnancy = null;
+    }
+  }
+
+  onSeeAll(): void {
     console.log('See All clicked')
   }
 }
