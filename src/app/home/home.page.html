@@ -4,7 +4,7 @@
 
     <header class="app-header">
       <div>
-        <p class="greeting">Hello, Mom 👋</p>
+        <p class="greeting">Hello, {{ motherName || 'Mom' }} 👋</p>
         <h1>MaaCare</h1>
       </div>
       <div class="profile-icon">♡</div>
@@ -25,17 +25,17 @@
 
 
     <app-maacare-card title="Your Pregnancy" subtitle="Your little miracle is growing" variant="soft-pink">
-      @if (pregnancy) {
+      @if (pregnancy; as p) {
       <div class="pregnancy-progress">
         <div>
           <strong>
-            Week {{ pregnancy.weeks }}, Day {{ pregnancy.days }}
+            {{ getPregnancyWeekLabel() }}
           </strong>
           <p>{{ pregnancy.trimester }}</p>
         </div>
 
         <div class="week-circle">
-          {{ pregnancy.weeks }}
+          {{ p.weeks }}
         </div>
       </div>
 
@@ -44,26 +44,111 @@
       </div>
 
       <p class="progress-caption">
-        {{ pregnancy.progress }}% of 40 weeks
+        {{ p.progress }}% of 40 weeks
       </p>
 
       <div class="pregnancy-details">
         <div>
           <small>Estimated Due Date</small>
-          <strong>{{ pregnancy.dueDate }}</strong>
+          <strong>{{ getDueDateLabel() }}</strong>
         </div>
 
         <div>
           <small>Days Remaining</small>
-          <strong>{{ pregnancy.daysRemaining }} days</strong>
+          <strong>{{ p.daysRemaining }} days</strong>
         </div>
       </div>
       } @else {
-      <p>
-        Pregnancy information could not be calculated.
-        Please check your LMP and doctor-confirmed due date.
-      </p>
+      <p>Pregnancy information is unavailable.</p>
       }
+    </app-maacare-card>
+
+    <app-maacare-card title="Daily Pregnancy Tip 💗" subtitle="A little care every day" variant="soft-mint">
+
+      <p>{{ dailyTip }}</p>
+
+    </app-maacare-card>
+
+    <app-maacare-card title="Baby Development 👶" subtitle="See how your baby is growing" variant="soft-mint">
+
+      <h3>{{ babyDevelopment.title }}</h3>
+
+      <p>{{ babyDevelopment.description }}</p>
+
+      <small>
+        {{ babyDevelopment.highlight }}
+      </small>
+
+    </app-maacare-card>
+
+
+    <app-maacare-card title="Upcoming Checkup 🩺" subtitle="Keep track of your antenatal appointments"
+      variant="soft-pink">
+
+      @if (appointment) {
+
+      <div class="checkup-info">
+        <p><strong>Appointment Date:</strong> {{ getCheckupDateLabel() }}</p>
+
+        <p><strong>Doctor:</strong> {{ appointment.doctorName }}</p>
+
+        @if (appointment.notes) {
+        <p><strong>Notes:</strong> {{ appointment.notes }}</p>
+        }
+
+        @if (daysUntilCheckup !== null) {
+        <p class="checkup-days">
+          @if (daysUntilCheckup === 0) {
+          Appointment is today!
+          } @else {
+          {{ daysUntilCheckup }} days remaining
+          }
+        </p>
+        }
+      </div>
+
+      <button type="button" (click)="appointment = null">
+        Edit Appointment
+      </button>
+
+      <button type="button" (click)="deleteCheckup()">
+        Remove Appointment
+      </button>
+
+      } @else {
+
+      <p>No upcoming appointment added.</p>
+
+      }
+
+      @if (!appointment) {
+
+      <div class="checkup-form">
+
+        <label for="checkup-date">Appointment Date</label>
+        <input id="checkup-date" type="date" [value]="appointmentDate"
+          (input)="appointmentDate = $any($event.target).value">
+
+        <label for="doctor-name">Doctor's Name</label>
+        <input id="doctor-name" type="text" placeholder="Enter doctor's name" [value]="doctorName"
+          (input)="doctorName = $any($event.target).value">
+
+        <label for="checkup-notes">Notes (Optional)</label>
+        <textarea id="checkup-notes" rows="3" placeholder="Appointment notes..." [value]="appointmentNotes"
+          (input)="appointmentNotes = $any($event.target).value">
+      </textarea>
+
+        <button type="button" (click)="saveCheckup()">
+          Save Appointment
+        </button>
+
+      </div>
+      }
+
+      @if (checkupMessage) {
+      <p>{{ checkupMessage }}</p>
+      }
+
     </app-maacare-card>
 
 

@@ -207,3 +207,51 @@ ion-content.home-content {
   display: block;
   --overflow: auto;
 }
+
+
+.checkup-info p {
+  color: #263238;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.checkup-days {
+  color: #d77b9b !important;
+  font-weight: 700;
+}
+
+.checkup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.checkup-form label {
+  color: #263238;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.checkup-form input,
+.checkup-form textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #f0dce4;
+  border-radius: 10px;
+  background: #fff;
+  color: #263238;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.checkup-form button,
+.checkup-info button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #e88baa;
+  color: white;
+  font-weight: 600;
+  margin-top: 8px;
+}
