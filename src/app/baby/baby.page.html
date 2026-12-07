@@ -1,4 +1,210 @@
-<ion-content class="ion-padding">
-  <h1>Baby Development 👶</h1>
-  <p>Follow your baby's weekly growth.</p>
+<ion-content class="baby-content">
+
+  <div class="baby-screen">
+
+    <header class="baby-header">
+      <p class="greeting">Your little miracle 💗</p>
+      <h1>Baby Development 👶</h1>
+      <p>Follow your baby's weekly growth.</p>
+    </header>
+
+    @if (development; as baby) {
+
+    <section class="week-card">
+
+      <div class="week-card-top">
+        <div>
+          <span class="eyebrow">CURRENT DEVELOPMENT</span>
+          <h2>Week {{ currentWeek }}</h2>
+          <p>Day {{ currentDay }}</p>
+        </div>
+
+        <div class="week-circle">
+          {{ currentWeek }}
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="weekProgress">
+        </div>
+      </div>
+
+      <small>{{ weekProgress }}% of pregnancy journey</small>
+
+      <div class="week-navigation">
+
+        <button type="button" (click)="previousWeek()" [disabled]="currentWeek <= 1">
+
+          <ion-icon name="chevron-back-outline"></ion-icon>
+          Previous
+
+        </button>
+
+        <strong>Week {{ currentWeek }}</strong>
+
+        <button type="button" (click)="nextWeek()" [disabled]="currentWeek >= 40">
+
+          Next
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="development-card">
+
+      <div class="section-icon">
+        <ion-icon name="heart-outline"></ion-icon>
+      </div>
+
+      <h2>{{ baby.title }}</h2>
+
+      <p>{{ baby.description }}</p>
+
+    </section>
+
+    <section class="development-card size-card">
+
+      <div class="section-icon mint">
+        <ion-icon name="leaf-outline"></ion-icon>
+      </div>
+
+      <h2>Baby Size & Growth</h2>
+
+      <p>Your baby's approximate size:</p>
+
+      <h3>{{ baby.size }}</h3>
+
+    </section>
+
+    <section class="development-card important-milestones-card">
+      <div class="section-icon mint">
+        <ion-icon name="heart-outline"></ion-icon>
+      </div>
+
+      <span class="growth-eyebrow">BABY DEVELOPMENT</span>
+      <h2>Important Milestones ✨</h2>
+      <p class="milestone-intro">
+        Discover the amazing changes happening during this week.
+      </p>
+
+      <div class="important-milestone-list">
+        @for (item of importantMilestones; track item.title) {
+        <div class="important-milestone-item">
+          <div class="milestone-emoji">{{ item.icon }}</div>
+
+          <div class="milestone-content">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+        </div>
+        }
+      </div>
+
+      <small class="growth-disclaimer">
+        Every baby develops at their own pace. These milestones are approximate.
+      </small>
+    </section>
+
+
+    <section class="development-card">
+
+      <h2>Important Milestones ✨</h2>
+
+      <div class="milestone-list">
+
+        @for (milestone of baby.milestones; track $index) {
+
+        <div class="milestone-item">
+
+          <span class="milestone-dot">✓</span>
+
+          <p>{{ milestone }}</p>
+
+        </div>
+
+        }
+
+      </div>
+
+    </section>
+
+
+    @if (growthInfo; as growth) {
+
+    <section class="development-card growth-card">
+
+      <div class="section-icon mint">
+        <ion-icon name="leaf-outline"></ion-icon>
+      </div>
+
+      <span class="growth-eyebrow">YOUR BABY'S SIZE</span>
+
+      <h2>Baby Size & Growth 🌱</h2>
+
+      <div class="fruit-comparison">
+        <div class="fruit-emoji">
+          {{ growth.fruit }}
+        </div>
+
+        <p>
+          Your baby is approximately comparable in size to
+          <strong>{{ growth.fruit }}</strong>.
+        </p>
+      </div>
+
+      <div class="growth-stats">
+
+        <div class="growth-stat">
+          <span>Length</span>
+          <strong>{{ growth.length }}</strong>
+        </div>
+
+        <div class="growth-stat">
+          <span>Weight</span>
+          <strong>{{ growth.weight }}</strong>
+        </div>
+
+      </div>
+
+      <div class="growth-note">
+        <strong>What's happening?</strong>
+        <p>{{ growth.growthNote }}</p>
+      </div>
+
+      <small class="growth-disclaimer">
+        These are approximate educational estimates, not
+        measurements of your individual baby.
+      </small>
+
+    </section>
+
+    } @else {
+
+    <section class="development-card">
+      <h2>Growth information</h2>
+      <p>Detailed size estimates are not available for this week.</p>
+    </section>
+
+    }
+
+
+    <p class="medical-note">
+      Baby development varies from pregnancy to pregnancy.
+      These details are educational estimates, not a medical assessment.
+    </p>
+
+    } @else {
+
+    <section class="development-card">
+      <h2>Pregnancy information unavailable</h2>
+      <p>Please complete your pregnancy profile to see baby development.</p>
+    </section>
+
+    }
+
+  </div>
+
 </ion-content>

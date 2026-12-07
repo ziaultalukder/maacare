@@ -1,16 +1,10 @@
 import { Component } from '@angular/core';
-
-import {
-  IonContent
-} from '@ionic/angular';
-
+import { IonContent } from '@ionic/angular';
 import { MaacareCardComponent } from '../shared/components/maacare-card/maacare-card.component';
 import { SectionHeaderComponent } from '../shared/components/section-header/section-header.component';
 import { StatusBadgeComponent } from '../shared/components/status-badge/status-badge.component';
-import {
-  CheckupReminderService,
-  CheckupAppointment
-} from '../core/services/checkup-reminder.service';
+import { CheckupReminderService, CheckupAppointment } from '../core/services/checkup-reminder.service';
+import { HealthReminderService, HealthReminder } from '../core/services/health-reminder.service';
 
 import {
   PregnancyCalculatorService,
@@ -32,6 +26,7 @@ import {
 export class HomePage {
 
   appointment: CheckupAppointment | null = null;
+  healthReminders: HealthReminder[] = [];
 
   appointmentDate = '';
   doctorName = '';
@@ -64,11 +59,26 @@ export class HomePage {
 
   constructor(
     private pregnancyCalculator: PregnancyCalculatorService,
-    private checkupService: CheckupReminderService
+    private checkupService: CheckupReminderService,
+    private healthReminderService: HealthReminderService
   ) {
     this.loadPregnancyData();
     this.loadBabyDevelopment();
     this.loadDailyTip();
+    this.loadHealthReminders();
+  }
+
+  loadHealthReminders(): void {
+    this.healthReminders = this.healthReminderService.getReminders();
+  }
+
+  onHealthReminderChange(id: string, completed: boolean): void {
+    this.healthReminders =
+      this.healthReminderService.toggleReminder(id, completed);
+  }
+
+  get completedReminderCount(): number {
+    return this.healthReminders.filter(item => item.completed).length;
   }
 
 

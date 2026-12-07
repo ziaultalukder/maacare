@@ -255,3 +255,71 @@ ion-content.home-content {
   font-weight: 600;
   margin-top: 8px;
 }
+
+
+.health-progress {
+  margin-bottom: 16px;
+}
+
+.health-progress strong {
+  color: #d77b9b;
+  font-size: 13px;
+}
+
+.health-progress-track {
+  height: 7px;
+  background: #f5dce5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 9px;
+}
+
+.health-progress-fill {
+  height: 100%;
+  background: #e88baa;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.health-reminder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.health-reminder-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.health-reminder-item input {
+  width: 19px;
+  height: 19px;
+  margin: 2px 0 0;
+  accent-color: #e88baa;
+  flex-shrink: 0;
+}
+
+.health-reminder-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.health-reminder-text strong {
+  color: #263238;
+  font-size: 13px;
+}
+
+.health-reminder-text strong.completed {
+  text-decoration: line-through;
+  color: #9b858e;
+}
+
+.health-reminder-text small {
+  color: #78858b;
+  font-size: 11px;
+  line-height: 1.5;
+}

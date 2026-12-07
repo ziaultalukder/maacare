@@ -63,6 +63,47 @@
       }
     </app-maacare-card>
 
+    <app-maacare-card title="Daily Health Checklist 💗" subtitle="Small healthy habits for you and your baby"
+      variant="soft-mint">
+
+      <div class="health-progress">
+        <strong>
+          {{ completedReminderCount }} / {{ healthReminders.length }} completed
+        </strong>
+
+        <div class="health-progress-track">
+          <div class="health-progress-fill" [style.width.%]="healthReminders.length
+          ? (completedReminderCount / healthReminders.length) * 100
+          : 0">
+          </div>
+        </div>
+      </div>
+
+      <div class="health-reminder-list">
+
+        @for (item of healthReminders; track item.id) {
+        <label class="health-reminder-item">
+
+          <input type="checkbox" [checked]="item.completed" (change)="onHealthReminderChange(
+            item.id,
+            $any($event.target).checked
+          )">
+
+          <div class="health-reminder-text">
+            <strong [class.completed]="item.completed">
+              {{ item.title }}
+            </strong>
+
+            <small>{{ item.description }}</small>
+          </div>
+
+        </label>
+        }
+
+      </div>
+
+    </app-maacare-card>
+    
     <app-maacare-card title="Daily Pregnancy Tip 💗" subtitle="A little care every day" variant="soft-mint">
 
       <p>{{ dailyTip }}</p>
